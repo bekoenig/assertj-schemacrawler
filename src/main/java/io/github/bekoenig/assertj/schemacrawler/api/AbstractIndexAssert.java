@@ -53,6 +53,10 @@ public abstract class AbstractIndexAssert<SELF extends AbstractIndexAssert<SELF>
         return returns(expected, Index::isUnique);
     }
 
+    public SELF isPrimaryKeyIndex(boolean expected) {
+        return returns(expected, Index::isPrimaryKeyIndex);
+    }
+
     public IndexColumnAssert column(String name) {
         return extracting(x -> x.lookupColumn(name).orElse(null),
                 SchemaCrawlerAssertions::assertThat);
